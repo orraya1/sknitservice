@@ -19,7 +19,7 @@ export interface Datadetail {
   Officeid: string;
   Officename?: string;
   Position?: string;
-  email?: number;
+  email?: string;
   other?: number;
   personnelID?: number;
   personnelLineid?: string;
@@ -42,6 +42,7 @@ interface userProps {
 }
 
 const frmreportaproblemuseredit: FC<userProps> = ({ datadetail }) => {
+  console.log(datadetail);
   const customStyles = {
     control: (provided: any, state: any) => ({
       ...provided,
@@ -287,7 +288,7 @@ const frmreportaproblemuseredit: FC<userProps> = ({ datadetail }) => {
           <div className="col-md-12 col-sm-12">
             <div className="form-group">
               <label>เรื่องที่แจ้ง</label>
-              <Autocomplete
+              {/* <Autocomplete
                 id="Personlend"
                 freeSolo
                 onSelect={(even: any) =>
@@ -308,7 +309,44 @@ const frmreportaproblemuseredit: FC<userProps> = ({ datadetail }) => {
                 onInputChange={(even: any) =>
                   setInputdata({ ...inputdata, tReportID: even.target.value })
                 }
+              /> */}
+
+              <Autocomplete
+                id="Personlend"
+                freeSolo
+                options={listoptions} // [{id, label}, ...]
+                getOptionLabel={(option) => (typeof option === 'string' ? option : option.label)}
+                value={
+                  listoptions.find((opt: any) => opt.label === inputdata.tReport) || null
+                }
+                onChange={(event: any, value: any | null) => {
+                  // value คือ object หรือ null
+                  setInputdata({
+                    ...inputdata,
+                    tReport: value ? value.label : '',
+                    tReportID: value ? value.id : '',
+                  });
+                }}
+                onInputChange={(event, value: string) => {
+                  // เมื่อพิมพ์เอง
+                  setInputdata({
+                    ...inputdata,
+                    tReport: value,
+                  });
+                }}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder="พิมพ์เรื่องที่แจ้ง"
+                    variant="outlined"
+                    InputProps={{
+                      ...params.InputProps,
+                      style: { height: 40 },
+                    }}
+                  />
+                )}
               />
+
             </div>
           </div>
         </div>

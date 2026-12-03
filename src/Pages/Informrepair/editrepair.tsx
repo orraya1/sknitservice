@@ -23,6 +23,7 @@ import React, {
     reload,
     setReload,
   }) => {
+
     const customStyles = {
       control: (provided: any, state: any) => ({
         ...provided,
@@ -68,6 +69,7 @@ import React, {
       tRepairdategetjob: "",
       tRepairuserid1: "",
       tRepairuserid2: "",
+      tRepairusername2: "",
       tFile: "",
       tFilename: "",
       tLineid: "",
@@ -76,6 +78,8 @@ import React, {
       tUsername: "",
       tRepairuserid3: "",
       tRepairusername3: "",
+      tRepairuserid4: sessionStorage.getItem('sessuserID') ?? '',
+      tRepairusername4:  sessionStorage.getItem('sessName') ?? ''
     };
     const [inputdata, setInputdata] = useState(txtInput);
     // const datadetail = useContext<any>(datacontext);
@@ -273,6 +277,7 @@ import React, {
         frmdata.append("repairUserid1", inputdata.tRepairuserid1);
         frmdata.append("repairUserid2", inputdata.tRepairuserid2);
         frmdata.append("repairUserid3", inputdata.tRepairuserid3);
+        frmdata.append("repairUserid4", inputdata.tRepairuserid4);
         frmdata.append("fileup", inputdata.tFile);
         frmdata.append("userStr", inputdata.tUserstr);
         axios
@@ -572,15 +577,15 @@ import React, {
                 <label>มอบหมายงาน</label>
                 <Select
                   value={listpersonnelit.find(
-                    (obj: any) => obj.value === inputdata.tRepairuserid3
+                    (obj: any) => obj.value === inputdata.tRepairuserid2
                   )}
                   options={listpersonnelit}
                   styles={customStyles}
                   onChange={(even: any) =>
                     setInputdata({
                       ...inputdata,
-                      tRepairuserid3: even?.value,
-                      tRepairusername3: even?.label,
+                      tRepairuserid2: even?.value,
+                      tRepairusername2: even?.label,
                     })
                   }
                 />

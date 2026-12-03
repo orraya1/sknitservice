@@ -6,14 +6,16 @@ import API from "../../../Configs/config"
 import "./informrepair.css";
 import FrminformrepairITmenAdd from "./frminformreITmenAdd";
 import Editrepair from "./editrepair";
+import Getrepair from "./getrepair";
 
 const FrminformrepairITmen: FC = () => {
+
   const [datadetail, setDatadetail] = useState([] as any);
   const [datasource, setDatasource] = useState([] as any);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [countS, setCountS] = useState(0);
-  const [formType, setFormType] = useState<"add" | "edit">("add");
+  const [formType, setFormType] = useState<"add" | "edit" | "getjob">("add");
 
   const handleOk = () => {
     setLoading(true);
@@ -28,11 +30,13 @@ const FrminformrepairITmen: FC = () => {
   //   setOpen(true);
   // };
 
-  const showModal = (type: "add" | "edit", ID?: string) => {
+  const showModal = (type: "add" | "edit" | "getjob", ID?: string) => {
     setFormType(type); // Set the form type (add or edit)
 
     if (type === "edit" && ID) {
       Showdetail(ID); // If editing, fetch the details of the item
+    } else if(type === "getjob" && ID){
+      Showdetail(ID);
     }
 
     setOpen(true);
@@ -46,16 +50,11 @@ const FrminformrepairITmen: FC = () => {
   useEffect(() => {
     Showdata();
   }, []);
+
   async function Showdata() {
-    axios
-      .get(
-        API.returnURL.url +
-          "Informrepair?userStr=" +
-          sessionStorage.getItem("sessStr") +
-          "&userID=" +
-          sessionStorage.getItem("sessuserID")
-      )
+    axios.get(API.returnURL.url + "Informrepair?userStr=" + sessionStorage.getItem("sessStr") + "&userID=" + sessionStorage.getItem("sessuserID"))
       .then(function (response) {
+        //console.log(response.data);
         let Mydata = response.data;
         let { rows } = response.data;
         rows = Mydata.map((row: any, key: number) => ({
@@ -69,7 +68,17 @@ const FrminformrepairITmen: FC = () => {
           Edit: (
             <div className="d-flex justify-content-start flex-wrap">
               <button
-                className="btn btn-default btn-xs m-2"
+                className="btn btn-sendjob btn-xs m-1"
+                style={{ cursor: "pointer" }}
+                data-toggle="tooltip"
+                data-original-title="Delete"
+                onClick={() => showModal("getjob", row.ID)}
+              >
+                <i className="far fa-handshake" style={{ paddingRight: 5 }} />
+                รับงาน
+              </button>
+              <button
+                className="btn btn-editjob btn-xs m-1"
                 style={{ cursor: "pointer" }}
                 data-toggle="tooltip"
                 data-original-title="Edit"
@@ -89,7 +98,7 @@ const FrminformrepairITmen: FC = () => {
                 แก้ไข
               </button>
               <button
-                className="btn btn-danger btn-xs m-2"
+                className="btn btn-deljob btn-xs m-1"
                 style={{ cursor: "pointer" }}
                 data-toggle="tooltip"
                 data-original-title="Delete"
@@ -111,7 +120,21 @@ const FrminformrepairITmen: FC = () => {
             </div>
           ),
           Repairdategetjob: <>{getData(row.repairDategetjob)}</>,
-          
+          repairStr: (
+            <>
+              {
+                row.repairStr == '0' ? (
+                  <div className="repairStr0">แจ้งเรื่อง</div>
+                ) : row.repairStr == '1' ? (
+                  <div className="repairStr1">รับแจ้งเรื่อง</div>
+                ) : row.repairStr == '2' ? (
+                  <div className="repairStr2">รับงาน</div>
+                ) : (
+                  <div className="repairStr3">แล้วเสร็จ</div>
+                )
+              }
+            </>
+          ),
           repairFile1: (
             <a
               href={row.repairFile1 ? `${API.returnURL.url}Informrepair/Downloadfile?fileId=${row.repairFile1}` : "#"}
@@ -123,7 +146,7 @@ const FrminformrepairITmen: FC = () => {
               {row.repairFile1 ? 'ดูไฟล์' : 'ไฟล์ไม่พบ'}
             </a>
           ),
-          
+
 
         }));
 
@@ -149,14 +172,10 @@ const FrminformrepairITmen: FC = () => {
               width: 200,
             },
             { label: "เบอร์ติดต่อ", field: "repairTel", sort: "asc", width: 150 },
-            { label: "ผู้รับผิดชอบ", field: "user3", sort: "asc", width: 200 },
-            {
-              label: "ไฟล์อัปโหลด",
-              field: "repairFile1",
-              sort: "asc",
-              width: 130,
-            },
-            { label: "", field: "Edit", sort: "asc", width: 250 },
+            { label: "ผู้รับมอบหมาย", field: "user2", sort: "asc", width: 200 },
+            { label: "สถานะ", field: "repairStr", sort: "asc", width: 110 },
+            { label: "ไฟล์อัปโหลด", field: "repairFile1", sort: "asc", width: 130 },
+            { label: "", field: "Edit", sort: "asc", width: 300 },
           ],
           rows,
         };
@@ -169,6 +188,7 @@ const FrminformrepairITmen: FC = () => {
     axios
       .get(API.returnURL.url + "Informrepair/Showdataedit?ID=" + ID)
       .then(function (response) {
+        console.log(response.data);
         setDatadetail(response.data);
       });
   }
@@ -276,23 +296,31 @@ const FrminformrepairITmen: FC = () => {
         }
       >
         {/* <FrminformrepairAdd datadetail={datadetail} countS={countS} setReload={() => {}} reload={false} /> */}
-        {formType === "add" ? (
-          <FrminformrepairITmenAdd
-            datadetail={datadetail}
-            countS={countS}
-            setReload={() => {}}
-            reload={false}
-          />
-        ) : (
-          <Editrepair
-            datadetail={datadetail}
-            countS={countS}
-            setReload={() => {}}
-            reload={false}
-          />
-        )}
+        {
+          formType === "add" ? (
+            <FrminformrepairITmenAdd
+              datadetail={datadetail}
+              countS={countS}
+              setReload={() => { }}
+              reload={false}
+            />
+          ) : formType === "getjob" ? (
+            <Getrepair
+              datadetail={datadetail}
+              countS={countS}
+              setReload={() => { }}
+              reload={false}
+            />
+          ) : (
+            <Editrepair
+              datadetail={datadetail}
+              countS={countS}
+              setReload={() => { }}
+              reload={false}
+            />
+          )
+        }
 
-        
       </Modal>
     </div>
   );

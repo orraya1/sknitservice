@@ -43,7 +43,7 @@ const Frmlogin: FC = () => {
                     sessionStorage.setItem('sessImg', response.data[0].Img);
                     sessionStorage.setItem('sessLineid', response.data[0].LineID);
                     sessionStorage.setItem('sessno_SKH', response.data[0].no_SKH);
-                    sessionStorage.setItem('sessEmail', response.data[0].Emailaddress);
+                    sessionStorage.setItem('sessEmail', response.data[0].Emailaddress ?? "");
                     sessionStorage.setItem('sessofficeID', response.data[0].Officeid);
                     sessionStorage.setItem('sessofficeName', response.data[0].Officename);
                     sessionStorage.setItem('sessIS_login', response.data[0].is_login)

@@ -1,46 +1,301 @@
-.card-title{
-    font-size: 18px;
-    color: rgb(56, 70, 97);
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+.gas-lending-wrapper {
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    padding-bottom: 48px;
 }
 
-.btn-danger {
-  background-color: #bd4327; /* กำหนดสีพื้นหลังใหม่ (สีแดงส้ม) */
-  color: white; /* สีข้อความ */
-  border-color: #bd4327; /* สีขอบของปุ่ม */
-  font-size: 13px;
-}
-.btn-default {
-    background-color: #265973; /* กำหนดสีพื้นหลังใหม่ (สีแดงส้ม) */
-    color: white; /* สีข้อความ */
-    border-color: #265973; /* สีขอบของปุ่ม */
-    font-size: 13px;
+/* แถบ Banner ด้านบนสุดตามภาพเว็บต้นทาง (ส้ม -> ชมพู) */
+.gas-top-banner {
+    background: linear-gradient(90deg, #f59e0b 0%, #ef4444 45%, #db2777 100%);
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
-/* ระยะห่างปกติ */
-button {
-    margin-right: 10px;
-  }
-  @media (max-width: 576px) {
-    button {
-      margin-right: 5px;
+    .gas-top-banner h1 {
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.5px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
     }
-  }
 
-  .btn-custom-blue {
-    background-color: #265973; 
-    color: white;
+/* Container หลักจัดกึ่งกลาง */
+.gas-main-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 20px;
 }
 
-.btn-custom-blue:hover {
-    background-color: #397999; 
+/* แถบค้นหา + ปุ่มกรองสถานะ + ปุ่มเพิ่มอุปกรณ์ใหม่ */
+.gas-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
 }
 
-/* เพิ่ม CSS สำหรับตำแหน่ง */
-.custom-mdb-table .dataTables_length label {
-  margin-left: 22px !important; /* ขยับ label ไปทางขวา 50px */
-  color: rgb(92, 92, 70); 
+.gas-search-box {
+    flex: 1 1 360px;
+    max-width: 480px;
 }
 
-.form-control {
-  border: 1px solid rgb(150, 146, 146);
+.gas-search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #334155;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .gas-search-input:focus {
+        border-color: #94a3b8;
+        box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.15);
+    }
+
+.gas-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gas-filter-btn {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .gas-filter-btn:hover {
+        background-color: #f1f5f9;
+    }
+
+    .gas-filter-btn.active {
+        background-color: #1e293b;
+        color: #ffffff;
+        border-color: #1e293b;
+    }
+
+.gas-add-btn {
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 10px;
+    border: none;
+    background-color: #10b981;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+    .gas-add-btn:hover {
+        background-color: #059669;
+        transform: translateY(-1px);
+    }
+
+/* Grid การ์ดครุภัณฑ์ 3 คอลัมน์ */
+.gas-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 992px) {
+    .gas-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gas-card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ตัวการ์ดครุภัณฑ์ */
+.gas-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .gas-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+.gas-card-image-wrap {
+    width: 100%;
+    height: 220px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+    .gas-card-image-wrap img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+.gas-card-content {
+    padding: 4px 22px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gas-card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.gas-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* ป้ายสถานะทรงแคปซูล */
+.gas-badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gas-badge-available {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.gas-badge-borrowed {
+    background-color: #ffe4e6;
+    color: #e11d48;
+}
+
+.gas-badge-withdrawn {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.gas-card-category {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.gas-card-durable-id {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+/* กล่องรายละเอียดผู้ยืม (เหมือนการ์ด notebook11 ในภาพเป๊ะ) */
+.gas-borrower-box {
+    background-color: #f3f4f6;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+    .gas-borrower-box strong {
+        font-weight: 600;
+        color: #1f2937;
+    }
+
+.gas-due-date {
+    color: #e11d48;
+}
+
+    .gas-due-date strong {
+        color: #e11d48;
+    }
+
+/* ปุ่มจัดการด้านล่างการ์ด */
+.gas-card-actions {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+    display: flex;
+    gap: 8px;
+}
+
+.gas-action-edit {
+    flex: 1;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+    .gas-action-edit:hover {
+        background-color: #f8fafc;
+        border-color: #94a3b8;
+    }
+
+.gas-action-del {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #fecdd3;
+    background-color: #fff1f2;
+    color: #e11d48;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+    .gas-action-del:hover {
+        background-color: #ffe4e6;
+    }
+
+.gas-empty-state {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 48px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }

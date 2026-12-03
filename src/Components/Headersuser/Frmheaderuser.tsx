@@ -38,8 +38,8 @@ const Frmheaderuser: FC = () => {
       axios
         .patch(
           API.returnURL.url +
-            "Login/logout?personID=" +
-            sessionStorage.getItem("sessID")
+          "Login/logout?personID=" +
+          sessionStorage.getItem("sessID")
         )
         .then(function (response) {
           sessionStorage.removeItem("sessStr");
@@ -65,8 +65,8 @@ const Frmheaderuser: FC = () => {
     axios
       .get(
         API.returnURL.url +
-          "Personnel?userID=" +
-          sessionStorage.getItem("sessuserID")
+        "Personnel?userID=" +
+        sessionStorage.getItem("sessuserID")
       )
       .then(function (response) {
         let Mydata = response.data;
@@ -88,10 +88,10 @@ const Frmheaderuser: FC = () => {
   async function Notimessage() {
     const rs = await axios.get(
       API.returnURL.url +
-        "Dashboard/ShowmessageAdmin?userStr=" +
-        sessionStorage.getItem("sessStr") +
-        "&userID=" +
-        sessionStorage.getItem("sessID")
+      "Dashboard/ShowmessageAdmin?userStr=" +
+      sessionStorage.getItem("sessStr") +
+      "&userID=" +
+      sessionStorage.getItem("sessID")
     );
 
     setNoti(rs.data[0].messge1);
@@ -103,23 +103,18 @@ const Frmheaderuser: FC = () => {
   }, []);
 
   useEffect(() => {
-    fetchNotifications();
+    //fetchNotifications();
   }, []);
 
   async function fetchNotifications() {
+    //console.log(API.returnURL.url + "Reportproblem?userID=" + sessionStorage.getItem("sessuserID") + "&str=" + sessionStorage.getItem("sessStr"));
     try {
-      const response = await axios.get(
-        API.returnURL.url +
-          "Reportproblem?userID=" +
-          sessionStorage.getItem("sessuserID") +
-          "&str=" +
-          sessionStorage.getItem("sessStr")
-      );
+      const response = await axios.get(API.returnURL.url + "Reportproblem?userID=" + sessionStorage.getItem("sessuserID") + "&str=" + sessionStorage.getItem("sessStr"));
 
       let Mydata: Notification[] = response.data;
 
       // ตรวจสอบข้อมูลที่ได้รับจาก API
-      console.log("Fetched notifications:", Mydata);
+      //console.log("Fetched notifications:", Mydata);
 
       // ✅ ใช้ filter() คัดเฉพาะแจ้งเตือนที่มีสถานะ "แล้วเสร็จ" และ type เป็น "0"
       const newNotifications = Mydata.filter(

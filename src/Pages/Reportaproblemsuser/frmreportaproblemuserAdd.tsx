@@ -21,7 +21,7 @@ export interface Datadetail {
   Officeid: string;
   Officename?: string;
   Position?: string;
-  email?: number;
+  email?: string;
   other?: number;
   personnelID?: number;
   personnelLineid?: string;
@@ -99,9 +99,9 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
 
   useEffect(() => {
     if (datadetail != null && datadetail != 0) {
-      Showdetail();
+      //Showdetail();
     } else {
-      setInputdata(txtInput);
+      //setInputdata(txtInput);
     }
   }, [datadetail]);
   // console.log(datadetail)
@@ -112,7 +112,7 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
       ...inputdata,
       tofficeID: sessionStorage.getItem("sessofficeID") || "",
       tWorkgroup: sessionStorage.getItem("sessofficeName") || "",
-      tEmail: sessionStorage.getItem("sessEmail") || "",
+      tEmail: sessionStorage.getItem("sessEmail") ?? "",
       tReportdate: tdateNow.toISOString() || "",
       tLineid: sessionStorage.getItem("sessLineid") || "",
       tUserstr: sessionStorage.getItem("sessStr") || "",
@@ -161,7 +161,7 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
     });
   }
 
-  
+
   async function Showipaddress() {
     axios
       .get(API.returnURL.url + "Reportproblem/Getipaddress")
@@ -203,7 +203,7 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
       return "ไม่ทราบ IP";
     }
   }
-  
+
   async function Savedata() {
     if (inputdata.tReport == "") {
       toast.error("กรุณาแจ้งเรื่องที่ต้องการแจ้งด้วยครับ!");
@@ -231,23 +231,23 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
       frmdata.append("userID", inputdata.tPersonnelid);
       frmdata.append("status", inputdata.tStatus);
       frmdata.append("Officename", inputdata.tOfficename);
-          // ✅ แปลงค่า Status เป็นข้อความ
-    const statusLabels: Record<string, string> = {
-      "0": "แจ้งปัญหา",
-      "1": "รับแจ้งแล้ว",
-      "2": "สั่งงานแล้ว",
-      "3": "ดำเนินการเสร็จแล้ว",
-    };
-    const statusText = statusLabels[inputdata.tStatus] || "ไม่ทราบสถานะ";
+      // ✅ แปลงค่า Status เป็นข้อความ
+      const statusLabels: Record<string, string> = {
+        "0": "แจ้งปัญหา",
+        "1": "รับแจ้งแล้ว",
+        "2": "สั่งงานแล้ว",
+        "3": "ดำเนินการเสร็จแล้ว",
+      };
+      const statusText = statusLabels[inputdata.tStatus] || "ไม่ทราบสถานะ";
       try {
         const response = await axios.post(
           API.returnURL.url + `Reportproblem`,
           frmdata
         );
-  
+        //console.log(response.data);
         if (response.data == "0") {
           toast.success("ระบบทำการบันทึกข้อมูลการลงทะเบียนเรียบร้อยแล้วครับ");
-  
+
           // ✅ ส่งแจ้งเตือน LINE
           await sendLineNotification(
             `\n📢เรื่องที่แจ้ง: ${inputdata.tReport}\n 🏢 จากหน่วยงาน:${inputdata.tWorkgroup} ${inputdata.tofficeID}\n 📞 เบอร์ติดต่อ:${inputdata.tTel} \n ⚠️ สถานะ: ${statusText}\n 🌍 IP Address: ${userIP}`
@@ -257,11 +257,11 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
           document.getElementById("tUsername")?.focus();
         } else {
           toast.success("ระบบทำการบันทึกแก้ไขข้อมูลเรียบร้อยแล้ว");
-  
+
           await sendLineNotification(
             `\n📢เรื่องที่แจ้ง: ${inputdata.tReport}\n 🏢 จากหน่วยงาน:${inputdata.tWorkgroup} ${inputdata.tofficeID}\n 📞 เบอร์ติดต่อ:${inputdata.tTel}\n ⚠️ สถานะ: ${statusText}\n 🌍 IP Address: ${userIP}`
           );
-  
+
           setTimeout(() => {
             Cleartext();
             window.location.reload();
@@ -272,7 +272,8 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
         console.error(error);
       }
     }
-    }
+  }
+  
   async function Selectstr(str: boolean) {
     if (str == true) {
       setInputdata({ ...inputdata, tStatus: "1" });
@@ -300,7 +301,7 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
           <div className="col-md-12 col-sm-12">
             <div className="form-group">
               <label>เรื่องที่แจ้ง</label>
-              <Autocomplete
+              {/* <Autocomplete
                 id="Personlend"
                 freeSolo
                 onSelect={(even: any) =>
@@ -313,7 +314,7 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
                     {...params}
                     placeholder="พิมพ์เรื่องที่แจ้ง"
                     variant="outlined"
-              
+
                     InputProps={{
                       ...params.InputProps,
                       style: { height: 40 },
@@ -323,7 +324,41 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
                 onInputChange={(even: any) =>
                   setInputdata({ ...inputdata, tReportID: even.target.value })
                 }
+              /> */}
+
+              <Autocomplete
+                id="Personlend"
+                freeSolo
+                options={listoptions} // [{id, label}, ...]
+                getOptionLabel={(option) => (typeof option === 'string' ? option : option.label)}
+                onChange={(event: any, value: any | null) => {
+                  // value คือ object หรือ null
+                  setInputdata({
+                    ...inputdata,
+                    tReport: value ? value.label : '',
+                    tReportID: value ? value.id : '',
+                  });
+                }}
+                onInputChange={(event, value: string) => {
+                  // เมื่อพิมพ์เอง
+                  setInputdata({
+                    ...inputdata,
+                    tReport: value,
+                  });
+                }}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder="พิมพ์เรื่องที่แจ้ง"
+                    variant="outlined"
+                    InputProps={{
+                      ...params.InputProps,
+                      style: { height: 40 },
+                    }}
+                  />
+                )}
               />
+
             </div>
           </div>
         </div>
@@ -379,14 +414,7 @@ const frmreportaproblemuserAdd: FC<userProps> = ({ datadetail }) => {
           <div className="col-md-6 col-sm-12">
             <div className="form-group">
               <label>Email</label>
-              <input
-                type="text"
-                className="form-control"
-                id="tEmail"
-                onChange={(even) =>
-                  setInputdata({ ...inputdata, tEmail: even.target.value })
-                }
-              />
+              <input type="text" className="form-control" value={inputdata.tEmail} id="tEmail" onChange={(even) => setInputdata({ ...inputdata, tEmail: even.target.value })} />
             </div>
           </div>
           <div className="col-md-12 col-sm-12">

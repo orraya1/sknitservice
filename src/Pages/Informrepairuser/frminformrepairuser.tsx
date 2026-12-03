@@ -8,6 +8,7 @@ import FrminformrepairuserAdd from "./frminformreuserAdd";
 import Editrepair from "./editrepair";
 
 const Frminformrepair: FC = () => {
+
   const [datadetail, setDatadetail] = useState([] as any);
   const [datasource, setDatasource] = useState([] as any);
   const [loading, setLoading] = useState(false);
@@ -46,16 +47,11 @@ const Frminformrepair: FC = () => {
   useEffect(() => {
     Showdata();
   }, []);
+
   async function Showdata() {
-    axios
-      .get(
-        API.returnURL.url +
-          "Informrepair?userStr=" +
-          sessionStorage.getItem("sessStr") +
-          "&userID=" +
-          sessionStorage.getItem("sessuserID")
-      )
-      .then(function (response) {
+    //console.log(API.returnURL.url + "Informrepair?userStr=" + sessionStorage.getItem("sessStr") + "&userID=" + sessionStorage.getItem("sessuserID"));
+    axios.get(API.returnURL.url + "Informrepair?userStr=" + sessionStorage.getItem("sessStr") + "&userID=" + sessionStorage.getItem("sessuserID"))
+    .then(function (response) {
         let Mydata = response.data;
         let { rows } = response.data;
         rows = Mydata.map((row: any, key: number) => ({
@@ -74,6 +70,7 @@ const Frminformrepair: FC = () => {
                 data-toggle="tooltip"
                 data-original-title="Edit"
                 onClick={() => showModal("edit", row.ID)}
+                disabled={row.repairStr !== "0"}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -94,6 +91,7 @@ const Frminformrepair: FC = () => {
                 data-toggle="tooltip"
                 data-original-title="Delete"
                 onClick={() => Deletedata(row.ID)}
+                disabled={row.repairStr !== "0"}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -111,16 +109,41 @@ const Frminformrepair: FC = () => {
             </div>
           ),
           Repairdategetjob: <>{getData(row.repairDategetjob)}</>,
-          
+          repairStr: (
+            <>
+            {
+              row.repairStr == '0' ? (
+                <div className="repairStr0">แจ้งเรื่อง</div>
+              ) : row.repairStr == '1' ? (
+                <div className="repairStr1">รับแจ้งเรื่อง</div>
+              ) : row.repairStr == '2' ? (
+                <div className="repairStr2">รับงาน</div>
+              ) : (
+                <div className="repairStr3">แล้วเสร็จ</div>
+              )
+            }
+            </>
+          ),
           repairFile1: (
             <a
-              href={row.repairFile1 ? `${API.returnURL.url}Informrepair/Downloadfile?fileId=${row.repairFile1}` : "#"}
+              href={row.repairFile1 ? `${API.returnURL.url}Informrepair/Downloadfile?str=1&fileId=${row.repairFile1}` : "#"}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "#007bff", textDecoration: "underline" }}
               aria-label="View repair file"
             >
               {row.repairFile1 ? 'ดูไฟล์' : 'ไฟล์ไม่พบ'}
+            </a>
+          ),
+          repairFile2: (
+            <a
+              href={row.repairFile2 ? `${API.returnURL.url}Informrepair/Downloadfile?str=2&fileId=${row.repairFile2}` : "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#007bff", textDecoration: "underline" }}
+              aria-label="View repair file"
+            >
+              {row.repairFile2 ? 'ดูไฟล์' : 'ไฟล์ไม่พบ'}
             </a>
           ),
           
@@ -149,13 +172,10 @@ const Frminformrepair: FC = () => {
               width: 200,
             },
             { label: "เบอร์ติดต่อ", field: "repairTel", sort: "asc", width: 150 },
-            { label: "ผู้รับผิดชอบ", field: "user3", sort: "asc", width: 200 },
-            {
-              label: "ไฟล์อัปโหลด",
-              field: "repairFile1",
-              sort: "asc",
-              width: 130,
-            },
+            { label: "ผู้รับมอบหมาย", field: "user2", sort: "asc", width: 200 },
+            { label: "สถานะ", field: "repairStr", sort: "asc", width: 100 },
+            { label: "ไฟล์อัปโหลด", field: "repairFile1", sort: "asc", width: 130},
+            { label: "ไฟล์ดาวน์โหลด", field: "repairFile2", sort: "asc", width: 130},
             { label: "", field: "Edit", sort: "asc", width: 250 },
           ],
           rows,

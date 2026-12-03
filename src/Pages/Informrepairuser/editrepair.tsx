@@ -360,7 +360,7 @@ const editrepairuser : FC<userProps> = ({
           </div>
         </div>
         <div className="row">
-        <div className="form-group">
+        <div className="form-group" hidden>
               <label>ชื่อผู้ขอรายงานที่จะให้แสดงสถานะการขอ  </label>
               <Select
                 value={listpersonnelit.find(

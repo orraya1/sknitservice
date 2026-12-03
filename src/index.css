@@ -11,4 +11,51 @@ div {
   font-family: 'Kanit' !important;
 }
 
+.btn-sendjob{
+  background-color: #265973;
+  color: white;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.btn-editjob{
+  background-color: #0A96F3;
+  color: white;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.btn-deljob{
+  background-color: #BD4327;
+  color: white;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.repairStr0{
+  background-color: rgb(252, 0, 0);
+  color:white;
+  text-align: center;
+  padding: 2px;
+  border-radius: 10px;
+}
+.repairStr1{
+  background-color: rgb(245, 109, 19);
+  color:white;
+  text-align: center;
+  padding: 2px;
+  border-radius: 10px;
+}
+.repairStr2{
+  background-color: rgb(0, 153, 255);
+  color:white;
+  text-align: center;
+  padding: 2px;
+  border-radius: 10px;
+}
+.repairStr3{
+  background-color: rgb(0, 255, 76);
+  color:white;
+  text-align: center;
+  padding: 2px;
+  border-radius: 10px;
+}
 

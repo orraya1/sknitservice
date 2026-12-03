@@ -23,6 +23,7 @@ const FrmInformrepairITmen: FC<userProps> = ({
   reload,
   setReload,
 }) => {
+
   const customStyles = {
     control: (provided: any, state: any) => ({
       ...provided,
@@ -66,8 +67,8 @@ const FrmInformrepairITmen: FC<userProps> = ({
     tDatestop: "",
     tDatesave: "",
     tRepairdategetjob: "",
-    tRepairuserid1: "",
-    tRepairusername1: "",
+    tRepairuserid1: sessionStorage.getItem('sessuserID') ?? "",
+    tRepairusername1: sessionStorage.getItem('sessName') ?? "",
     tRepairuserid2: "",
     tRepairusername2: "",
     tFile: "",
@@ -106,8 +107,8 @@ const FrmInformrepairITmen: FC<userProps> = ({
       tUserstr: sessionStorage.getItem("sessStr") || "",
       tUserid: sessionStorage.getItem("sessuserID") || "",
       tUsername: sessionStorage.getItem("sessName") || "",
-      /*tRepairname: sessionStorage.getItem('sessName') || '',
-      tRepairposition: sessionStorage.getItem('sessPositon') || '',*/
+      tRepairname: sessionStorage.getItem('sessName') || '',
+      tRepairposition: sessionStorage.getItem('sessPositon') || '',
     });
 
     if (sessionStorage.getItem("sessStr") == "1") {
@@ -277,8 +278,7 @@ const FrmInformrepairITmen: FC<userProps> = ({
       frmdata.append("repairUserid3", inputdata.tRepairuserid3);
       frmdata.append("fileup", inputdata.tFile);
       frmdata.append("userStr", inputdata.tUserstr);
-      axios
-        .post(API.returnURL.url + "Informrepair", frmdata)
+      axios.post(API.returnURL.url + "Informrepair", frmdata)
         .then((response) => {
           console.log(response);
           if (response.data == "0") {
@@ -360,6 +360,21 @@ const FrmInformrepairITmen: FC<userProps> = ({
           </div>
         </div>
         <div className="row">
+          <div className="form-group" hidden>
+            <label>ชื่อผู้ขอรายงานที่จะให้แสดงสถานะการขอ  </label>
+            <Select
+              value={listpersonnelit.find((obj: any) => obj.value === inputdata.tRepairusername2)}
+              options={listpersonnelit}
+              styles={customStyles}
+              onChange={(even: any) =>
+                setInputdata({
+                  ...inputdata,
+                  tRepairuserid2: even?.value,
+                  tRepairusername2: even?.label,
+                })
+              }
+            />
+          </div>
           <div className="col-md-4 col-sm-12">
             <div className="form-group">
               <label>ชื่อ-สกุล</label>
@@ -371,6 +386,7 @@ const FrmInformrepairITmen: FC<userProps> = ({
                 onChange={(even) =>
                   setInputdata({ ...inputdata, tRepairname: even.target.value })
                 }
+                readOnly
               />
             </div>
           </div>
@@ -388,6 +404,7 @@ const FrmInformrepairITmen: FC<userProps> = ({
                     tRepairposition: even.target.value,
                   })
                 }
+                readOnly
               />
             </div>
           </div>
@@ -577,15 +594,15 @@ const FrmInformrepairITmen: FC<userProps> = ({
               <label>มอบหมายงาน</label>
               <Select
                 value={listpersonnelit.find(
-                  (obj: any) => obj.value === inputdata.tRepairuserid1
+                  (obj: any) => obj.value === inputdata.tRepairuserid2
                 )}
                 options={listpersonnelit}
                 styles={customStyles}
                 onChange={(even: any) =>
                   setInputdata({
                     ...inputdata,
-                    tRepairuserid1: even?.value,
-                    tRepairusername1: even?.label,
+                    tRepairuserid2: even?.value,
+                    tRepairusername2: even?.label,
                   })
                 }
               />

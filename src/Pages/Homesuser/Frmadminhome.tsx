@@ -89,8 +89,8 @@ function Frmadminhome() {
     axios
       .get(
         API.returnURL.url +
-          "Computers/showcomputer?categoryID=" +
-          inputdata.Categoryid
+        "Computers/showcomputer?categoryID=" +
+        inputdata.Categoryid
       )
       .then(function (response) {
         let Mydata = response.data;
@@ -102,10 +102,10 @@ function Frmadminhome() {
     const data = async () => {
       const rs = await axios.get(
         API.returnURL.url +
-          "Lending/Returndurable?userID=" +
-          sessionStorage.getItem("sessID") +
-          "&str=" +
-          sessionStorage.getItem("sessStr")
+        "Lending/Returndurable?userID=" +
+        sessionStorage.getItem("sessID") +
+        "&str=" +
+        sessionStorage.getItem("sessStr")
       );
       if (rs.status === 200) {
         const json = await rs.data;
@@ -119,10 +119,10 @@ function Frmadminhome() {
     const data = async () => {
       const rs = await axios.get(
         API.returnURL.url +
-          "Lending?userID=" +
-          sessionStorage.getItem("sessID") +
-          "&str=" +
-          sessionStorage.getItem("sessStr")
+        "Lending?userID=" +
+        sessionStorage.getItem("sessID") +
+        "&str=" +
+        sessionStorage.getItem("sessStr")
       );
       if (rs.status === 200) {
         const json = await rs.data;
@@ -136,10 +136,10 @@ function Frmadminhome() {
     const data = async () => {
       const rs = await axios.get(
         API.returnURL.url +
-          "Informrepair?userStr=" +
-          sessionStorage.getItem("sessStr") +
-          "&userID=" +
-          sessionStorage.getItem("sessuserID")
+        "Informrepair?userStr=" +
+        sessionStorage.getItem("sessStr") +
+        "&userID=" +
+        sessionStorage.getItem("sessuserID")
       );
       if (rs.status === 200) {
         const json = await rs.data;
@@ -153,10 +153,10 @@ function Frmadminhome() {
     const data = async () => {
       const rs = await axios.get(
         API.returnURL.url +
-          "Reportproblem?userID=" +
-          sessionStorage.getItem("sessuserID") +
-          "&str=" +
-          sessionStorage.getItem("sessStr")
+        "Reportproblem?userID=" +
+        sessionStorage.getItem("sessuserID") +
+        "&str=" +
+        sessionStorage.getItem("sessStr")
       );
       if (rs.status === 200) {
         const json = await rs.data;
@@ -167,27 +167,25 @@ function Frmadminhome() {
   }
 
   const [listReportTen, setListReportTen] = useState<Report[]>([]);
-
   useEffect(() => {
     async function Showlistreport_ten() {
-      const data = async () => {
-        try {
-          const rs = await axios.get(
-            API.returnURL.url +
-              "Reportproblem?userID=" +
-              sessionStorage.getItem("sessuserID") +
-              "&str=" +
-              sessionStorage.getItem("sessStr")
-          );
-          if (rs.status === 200) {
-            // ดึงเฉพาะ 10 อันดับล่าสุด
-            setListReportTen(rs.data.slice(0, 10)); // ดึง 10 รายการแรก
-          }
-        } catch (error) {
-          console.error("Error fetching reports:", error);
+      try {
+        const rs = await axios.get(
+          API.returnURL.url +
+          "Reportproblem?userID=" +
+          sessionStorage.getItem("sessuserID") +
+          "&str=" +
+          sessionStorage.getItem("sessStr")
+        );
+
+        if (rs.status === 200) {
+          // ตรวจสอบว่า rs.data เป็น Array
+          const reports = Array.isArray(rs.data) ? rs.data : Array.isArray(rs.data.data) ? rs.data.data : [];
+          setListReportTen(reports.slice(0, 10));
         }
-      };
-      data();
+      } catch (error) {
+        console.error("Error fetching reports:", error);
+      }
     }
 
     Showlistreport_ten();
@@ -197,14 +195,9 @@ function Frmadminhome() {
 
   // ฟังก์ชันดึงข้อมูลการยืมจาก API
   async function fetchLendingData() {
+    console.log(API.returnURL.url + "Lending?userID=" + sessionStorage.getItem("sessID") + "&str=" + sessionStorage.getItem("sessStr"));
     try {
-      const response = await axios.get(
-        API.returnURL.url +
-          "Lending?userID=" +
-          sessionStorage.getItem("sessID") +
-          "&str=" +
-          sessionStorage.getItem("sessStr")
-      );
+      const response = await axios.get(API.returnURL.url + "Lending?userID=" + sessionStorage.getItem("sessID") + "&str=" + sessionStorage.getItem("sessStr"));
 
       if (response.status === 200) {
         setLendData(response.data);
@@ -250,7 +243,7 @@ function Frmadminhome() {
     }));
   }
 
-  const monthlyLendData = getMonthlyLendData(lendData);
+  const monthlyLendData = Array.isArray(lendData) ? getMonthlyLendData(lendData) : [];
 
   //ปรับแต่ง Chart Data
   const chartData = {
@@ -265,10 +258,11 @@ function Frmadminhome() {
       },
     ],
   };
+
   return (
-    
+
     <div>
-       <Reload />
+      <Reload />
       <div className="page-breadcrumb">
         <div className="row">
           <div className="col-12 d-flex no-block align-items-center">
@@ -432,7 +426,7 @@ function Frmadminhome() {
                         <td>{row.tel}</td>
                         <td>
                           {row.Reportproblem === "แจ้งปัญหา" &&
-                          row.type === "0" ? (
+                            row.type === "0" ? (
                             <span className="status-report problem">
                               แจ้งปัญหา
                             </span>

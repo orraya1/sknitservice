@@ -46,16 +46,11 @@ const Frminformrepair: FC = () => {
   useEffect(() => {
     Showdata();
   }, []);
+
   async function Showdata() {
-    axios
-      .get(
-        API.returnURL.url +
-          "Informrepair?userStr=" +
-          sessionStorage.getItem("sessStr") +
-          "&userID=" +
-          sessionStorage.getItem("sessuserID")
-      )
+    axios.get(API.returnURL.url + "Informrepair?userStr=" + sessionStorage.getItem("sessStr") + "&userID=" + sessionStorage.getItem("sessuserID"))
       .then(function (response) {
+        console.log(response.data);
         let Mydata = response.data;
         let { rows } = response.data;
         rows = Mydata.map((row: any, key: number) => ({
@@ -111,7 +106,21 @@ const Frminformrepair: FC = () => {
             </div>
           ),
           Repairdategetjob: <>{getData(row.repairDategetjob)}</>,
-          
+          repairStr: (
+            <>
+            {
+              row.repairStr == '0' ? (
+                <div className="repairStr0">แจ้งเรื่อง</div>
+              ) : row.repairStr == '1' ? (
+                <div className="repairStr1">รับแจ้งเรื่อง</div>
+              ) : row.repairStr == '2' ? (
+                <div className="repairStr2">รับงาน</div>
+              ) : (
+                <div className="repairStr3">แล้วเสร็จ</div>
+              )
+            }
+            </>
+          ),
           repairFile1: (
             <a
               href={row.repairFile1 ? `${API.returnURL.url}Informrepair/Downloadfile?fileId=${row.repairFile1}` : "#"}
@@ -148,7 +157,8 @@ const Frminformrepair: FC = () => {
               width: 200,
             },
             { label: "เบอร์ติดต่อ", field: "repairTel", sort: "asc", width: 150 },
-            { label: "ผู้รับผิดชอบ", field: "user3", sort: "asc", width: 200 },
+            { label: "ผู้รับมอบหมาย", field: "user2", sort: "asc", width: 200 },
+            { label: "สถานะ", field: "repairStr", sort: "asc", width: 200 },
             {
               label: "ไฟล์อัปโหลด",
               field: "repairFile1",

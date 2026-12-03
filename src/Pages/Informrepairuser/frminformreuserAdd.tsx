@@ -52,8 +52,8 @@ const frminformrepairuserAdd: FC<userProps> = ({
   const txtInput = {
     tID: "",
     tRepairid: "",
-    tRepairname: "",
-    tRepairposition: "",
+    tRepairname: sessionStorage.getItem('sessName') ?? "",
+    tRepairposition: sessionStorage.getItem('sessPositon') ?? "",
     tOfficeid: "",
     tOfficename: "",
     tTel: "",
@@ -66,7 +66,7 @@ const frminformrepairuserAdd: FC<userProps> = ({
     tDatestop: "",
     tDatesave: "",
     tRepairdategetjob: "",
-    tRepairuserid1: "",
+    tRepairuserid1: sessionStorage.getItem('sessuserID') ?? "",
     tRepairusername1: "",
     tRepairuserid2: "",
     tRepairusername2: "",
@@ -171,7 +171,7 @@ const frminformrepairuserAdd: FC<userProps> = ({
   async function Cleartext() {
     setInputdata(txtInput);
 
-}
+  }
 
 
   async function Showlistoffice() {
@@ -285,16 +285,16 @@ const frminformrepairuserAdd: FC<userProps> = ({
             toast.success("ระบบทำการบันทึกข้อมูลเรียบร้อยแล้วครับ");
             setTimeout(() => {
               Cleartext();
-              window.location.reload(); 
-          }, 1300);  
+              window.location.reload();
+            }, 1300);
           } else if (response.data == "1") {
             toast.warning("ระบบตรวจพบว่ามีข้อมูลนี้ในระบบแล้วครับ");
           } else {
             toast.success("ระบบทำการบันทึกแก้ไขข้อมูลเรียบร้อยแล้วครับ");
             setTimeout(() => {
-                            Cleartext();
-                            window.location.reload(); 
-                        }, 1300);  
+              Cleartext();
+              window.location.reload();
+            }, 1300);
           }
         })
         .catch((error) => {
@@ -326,7 +326,7 @@ const frminformrepairuserAdd: FC<userProps> = ({
   return (
     <div>
       <form>
-        
+
         <div className="row" hidden={strhidden}>
           <div className="col-md-6 col-sm-4">
             <div className="form-group">
@@ -361,38 +361,28 @@ const frminformrepairuserAdd: FC<userProps> = ({
           </div>
         </div>
         <div className="row">
-        
+
         </div>
         <div className="row">
-        <div className="form-group">
-              <label>ชื่อผู้ขอรายงานที่จะให้แสดงสถานะการขอ  </label>
-              <Select
-                value={listpersonnelit.find(
-                  (obj: any) => obj.value === inputdata.tRepairusername2
-                )}
-                options={listpersonnelit}
-                styles={customStyles}
-                onChange={(even: any) =>
-                  setInputdata({
-                    ...inputdata,
-                    tRepairuserid2: even?.value,
-                    tRepairusername2: even?.label,
-                  })
-                }
-              />
-            </div>
+          <div className="form-group" hidden>
+            <label>ชื่อผู้ขอรายงานที่จะให้แสดงสถานะการขอ  </label>
+            <Select
+              value={listpersonnelit.find((obj: any) => obj.value === inputdata.tRepairusername2)}
+              options={listpersonnelit}
+              styles={customStyles}
+              onChange={(even: any) =>
+                setInputdata({
+                  ...inputdata,
+                  tRepairuserid2: even?.value,
+                  tRepairusername2: even?.label,
+                })
+              }
+            />
+          </div>
           <div className="col-md-4 col-sm-12">
             <div className="form-group">
               <label>ชื่อผู้ขอรายงาน</label>
-              <input
-                type="text"
-                className="form-control"
-                id="tRepairname"
-                value={inputdata.tRepairname}
-                onChange={(even) =>
-                  setInputdata({ ...inputdata, tRepairname: even.target.value })
-                }
-              />
+              <input type="text" className="form-control" id="tRepairname" value={inputdata.tRepairname} onChange={(even) => setInputdata({ ...inputdata, tRepairname: even.target.value })} />
             </div>
           </div>
           <div className="col-md-4 col-sm-12">
@@ -484,10 +474,10 @@ const frminformrepairuserAdd: FC<userProps> = ({
                 type="text"
                 className="form-control"
                 id="tEmail"
-                // value={inputdata.tEmail}
-                // onChange={(even) =>
-                //   setInputdata({ ...inputdata, tEmail: even.target.value })
-                // }
+              // value={inputdata.tEmail}
+              // onChange={(even) =>
+              //   setInputdata({ ...inputdata, tEmail: even.target.value })
+              // }
               />
             </div>
           </div>
@@ -520,7 +510,7 @@ const frminformrepairuserAdd: FC<userProps> = ({
                       ศึกษาต่อ
                     </label>
                   </div>
-                    <div className="custom-control custom-checkbox mb-5 mr-3">
+                  <div className="custom-control custom-checkbox mb-5 mr-3">
                     <input
                       type="checkbox"
                       className="custom-control-input"
@@ -540,10 +530,10 @@ const frminformrepairuserAdd: FC<userProps> = ({
                     />
                     <label className="custom-control-label" htmlFor="tStatus4">
                       อื่นๆ(ระบุ)
-                    </label>                   
+                    </label>
                   </div>
-                  <input type="text" className="form-control" id="tOther" placeholder="อื่นๆ...." 
-                  value={inputdata.tOther} onChange={(even) => setInputdata({ ...inputdata, tOther: even.target.value })} 
+                  <input type="text" className="form-control" id="tOther" placeholder="อื่นๆ...."
+                    value={inputdata.tOther} onChange={(even) => setInputdata({ ...inputdata, tOther: even.target.value })}
                   />
                 </div>
               </div>
@@ -568,15 +558,15 @@ const frminformrepairuserAdd: FC<userProps> = ({
             <div className="form-group">
               <label>กำหนดวันเริ่มของโปรแกรมเมอร์</label>
               <input
-      type="date"
-      className="form-control"
-      id="tDatestart"
-      value={inputdata.tDatestart || ""}
-      onChange={(even) => setInputdata({
-        ...inputdata,
-        tDatestart: even.target.value,
-      })}
-    />
+                type="date"
+                className="form-control"
+                id="tDatestart"
+                value={inputdata.tDatestart || ""}
+                onChange={(even) => setInputdata({
+                  ...inputdata,
+                  tDatestart: even.target.value,
+                })}
+              />
             </div>
           </div>
           <div className="col-md-4 col-sm-12" hidden={strhidden}>
@@ -614,9 +604,9 @@ const frminformrepairuserAdd: FC<userProps> = ({
         <button
           type="button"
           className="btn btn-secondary"
-          data-dismiss="modal" onClick={() => Cleartext()} 
+          data-dismiss="modal" onClick={() => Cleartext()}
         >
-         เคลียร์
+          เคลียร์
         </button>
         <button
           type="button"
