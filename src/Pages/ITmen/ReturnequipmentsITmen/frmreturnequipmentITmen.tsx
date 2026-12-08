@@ -1,222 +1,212 @@
-import { FC, useState, useEffect } from "react";
-import { Modal } from "antd";
-import { MDBDataTable } from "mdbreact";
-import axios from "axios";
-import API from "../../../Configs/config"
-import ReturnequipmenITmenAdd from "./frmreturnequipmentITmenAdd";
+import * as React from "react";
+import { FC, useState, useEffect, CSSProperties } from "react";
+import { lendingService, HistoryLogItem } from "../LendingsITmen/lendingService";
 
-function frmreturnequipmentITmen() {
-  const [datasource, setDatasource] = useState([] as any);
-  const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [countS, setCountS] = useState(0);
-  const [reload, setReload] = useState<boolean>(false);
-  const [datadetail, setDatadetail] = useState([] as any);
+const FrmreturnequipmentITmen: FC = () => {
+    const [historyList, setHistoryList] = useState<HistoryLogItem[]>([]);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [statusFilter, setStatusFilter] = useState("ALL");
 
-  const handleOk = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setCountS(countS + 1);
-      //setOpen(false);
-    }, 3000);
-  };
+    useEffect(() => {
+        loadHistoryData();
+    }, []);
 
-  const showModal = () => {
-    setCountS(0);
-    setOpen(true);
-  };
+    const loadHistoryData = async () => {
+        const data = await lendingService.getAllHistory();
+        setHistoryList(data);
+    };
 
-  const handleCancel = () => {
-    setOpen(false);
-    setCountS(0);
-  };
+    const filteredHistory = historyList.filter((item) => {
+        const kw = searchTerm.toLowerCase();
+        const matchSearch =
+            (item.productName || "").toLowerCase().includes(kw) ||
+            (item.durableId || "").toLowerCase().includes(kw) ||
+            (item.borrowerInfo || "").toLowerCase().includes(kw) ||
+            (item.borrowStaff || "").toLowerCase().includes(kw) ||
+            (item.returnStaff || "").toLowerCase().includes(kw);
 
-  async function ShowReturnlist() {
-    axios
-      .get(API.returnURL.url + "Lending/Returndurable")
-      .then(function (response) {
-        console.log(response.data);
-        let Mydata = response.data;
-        let { rows } = response.data;
-        rows = Mydata.map((row: any, key: number) => ({
-          ...row,
-          Edit: (
-            <div style={{ float: "left" }}>
-              <button
-                className="btn btn-default btn-xs m-r-5"
-                style={{ cursor: "pointer" }}
-                data-toggle="tooltip"
-                data-original-title="Edit"
-                onClick={() => (ShoweditLend(rows[key].Lendid), setOpen(true))}
-              >
-                <i className="me-2 mdi mdi-pencil" />
-                คืนครุภัณฑ์{" "}
-              </button>
-            </div>
-          ),
-        }));
-
-        Mydata = {
-          columns: [
-            {
-              label: "เลขการยืม",
-              field: "Lendid",
-              sort: "asc",
-              width: 100,
-            },
-            {
-              label: "ชื่อผู้ยืม",
-              field: "fullname_lend",
-              sort: "asc",
-              width: 200,
-            },
-            // {
-            //     label: 'รายละเอียด',
-            //     field: 'Lendtitle',
-            //     sort: 'asc',
-            //     width: 250
-            // },
-            {
-              label: "วันที่มารับ",
-              field: "startDate",
-              sort: "asc",
-              width: 175,
-            },
-            {
-              label: "เลขครุภัณฑ์",
-              field: "Durableid",
-              sort: "asc",
-              width: 200,
-            },
-            {
-              label: "ชื่อครุภัณฑ์",
-              field: "Productname",
-              sort: "asc",
-              width: 250,
-            },
-            // {
-            //     label: 'ประเภท',
-            //     field: 'Categoryname',
-            //     sort: 'asc',
-            //     width: 100,
-            // },
-            {
-              label: "สถานะ",
-              field: "Returnstatus",
-              sort: "asc",
-              width: 100,
-            },
-            {
-              label: "",
-              field: "Edit",
-              sort: "asc",
-              width: 180,
-            },
-          ],
-          rows,
-        };
-
-        setDatasource(Mydata);
-      });
-  }
-
-  useEffect(() => {
-    ShowReturnlist();
-  }, [reload]);
-
-  async function ShoweditLend(Lendid: string) {
-    axios
-      .get(API.returnURL.url + "Lending/Returndurable?Lendid=" + Lendid)
-      .then(function (response) {
-        console.log(response);
-        setDatadetail(response.data);
-        console.log(Lendid)
-        // console.log(datadetail)
-      });
-  }
-
-
-  return (
-    <div>
-      <div className="page-breadcrumb">
-        <div className="row">
-          <div className="col-12 d-flex no-block align-items-center">
-            <h4 className="page-title">จัดการข้อมูลครุภัณฑ์</h4>
-            <div className="ms-auto text-end">
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb">
-                  <li className="breadcrumb-item">
-                    <a href="/Admin">หน้าหลัก</a>
-                  </li>
-                  <li className="breadcrumb-item" aria-current="page">
-                    ระบบยืมคืนคอมพิวเตอร์
-                  </li>
-                  <li className="breadcrumb-item active" aria-current="page">
-                    คืนครุภัณฑ์คอมพิวเตอร์
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-12">
-            <div className="card">
-              <div className="card-body ol-12 d-flex no-block align-items-center">
-                <h5 className="card-title mb-0">คืนครุภัณฑ์คอมพิวเตอร์</h5>
-
-                <div className="ms-auto text-end"></div>
-              </div>
-
-              <div style={{ height: "100%" }}>
-                <MDBDataTable
-                  striped
-                  hover
-                  scrollY
-                  maxHeight="100vh"
-                  data={datasource}
-                  searchLabel="ค้นหา"
-                  infoLabel={["จำนวน", "ถึง", "จากทั้งหมด", "รายการ"]}
-                  paginationLabel={["หน้าก่อน", "ถัดไป"]}
-                  entriesLabel="แสดงจำนวนรายการ"
-                  className="custom-mdb-table" 
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Modal
-        open={open}
-        title="คืนครุภัณฑ์คอมพิวเตอร์"
-        onOk={handleOk}
-        onCancel={handleCancel}
-        width={"60%"}
-        footer={
-          [
-            // <Button key="back" onClick={handleCancel}>
-            //     ยกเลิก
-            // </Button>,
-            // <Button key="submit" type="primary" loading={loading} onClick={handleOk}>
-            //     บันทึก
-            // </Button>,
-          ]
+        if (statusFilter === "RETURNED") {
+            return matchSearch && (item.status === "คืนแล้ว" || item.status === "คืน");
         }
-      >
-        <ReturnequipmenITmenAdd
-          datadetail={datadetail}
-          countS={countS}
-          setReload={setReload}
-          reload={reload}
-        />
-      </Modal>
-    </div>
-  );
-}
+        if (statusFilter === "ACTIVE") {
+            return matchSearch && item.status !== "คืนแล้ว" && item.status !== "คืน";
+        }
+        return matchSearch;
+    });
 
-export default frmreturnequipmentITmen;
+    const getStatusBadgeStyle = (status: string): CSSProperties => {
+        if (status === "คืนแล้ว" || status === "คืน") {
+            return {
+                backgroundColor: "#dcfce7",
+                color: "#15803d",
+                padding: "4px 12px",
+                borderRadius: "999px",
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                display: "inline-block",
+            };
+        }
+        if (status === "ถูกเบิก" || status === "เบิก") {
+            return {
+                backgroundColor: "#fef3c7",
+                color: "#b45309",
+                padding: "4px 12px",
+                borderRadius: "999px",
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                display: "inline-block",
+            };
+        }
+        return {
+            backgroundColor: "#fee2e2",
+            color: "#b91c1c",
+            padding: "4px 12px",
+            borderRadius: "999px",
+            fontSize: "0.82rem",
+            fontWeight: 600,
+            display: "inline-block",
+        };
+    };
+
+    return (
+        <div style={{ padding: "24px", fontFamily: "'Prompt', 'Sarabun', sans-serif" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", flexWrap: "wrap", gap: "12px" }}>
+                <div>
+                    <h2 style={{ margin: 0, fontSize: "1.45rem", fontWeight: 700, color: "#1f2937" }}>
+                        ประวัติการยืม-คืนครุภัณฑ์คอมพิวเตอร์
+                    </h2>
+                    <p style={{ margin: "4px 0 0", color: "#6b7280", fontSize: "0.9rem" }}>
+                        ตรวจสอบรายการยืม-เบิก และประวัติการรับคืนอุปกรณ์ย้อนหลังทั้งหมด
+                    </p>
+                </div>
+
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter("ALL")}
+                        style={{
+                            padding: "8px 16px",
+                            borderRadius: "8px",
+                            border: "1px solid #d1d5db",
+                            backgroundColor: statusFilter === "ALL" ? "#1f2937" : "#ffffff",
+                            color: statusFilter === "ALL" ? "#ffffff" : "#374151",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                        }}
+                    >
+                        ทั้งหมด ({historyList.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter("ACTIVE")}
+                        style={{
+                            padding: "8px 16px",
+                            borderRadius: "8px",
+                            border: "1px solid #d1d5db",
+                            backgroundColor: statusFilter === "ACTIVE" ? "#dc2626" : "#ffffff",
+                            color: statusFilter === "ACTIVE" ? "#ffffff" : "#374151",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                        }}
+                    >
+                        กำลังยืม / เบิก
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter("RETURNED")}
+                        style={{
+                            padding: "8px 16px",
+                            borderRadius: "8px",
+                            border: "1px solid #d1d5db",
+                            backgroundColor: statusFilter === "RETURNED" ? "#16a34a" : "#ffffff",
+                            color: statusFilter === "RETURNED" ? "#ffffff" : "#374151",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                        }}
+                    >
+                        คืนแล้ว
+                    </button>
+                </div>
+            </div>
+
+            <div style={{ backgroundColor: "#ffffff", borderRadius: "12px", boxShadow: "0 4px 12px rgba(0,0,0,0.06)", padding: "20px" }}>
+                <div style={{ marginBottom: "16px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+                    <input
+                        type="text"
+                        placeholder="ค้นหาชื่ออุปกรณ์, เลขครุภัณฑ์, ผู้ยืม หรือชื่อเจ้าหน้าที่..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        style={{
+                            width: "360px",
+                            maxWidth: "100%",
+                            height: "40px",
+                            padding: "0 14px",
+                            borderRadius: "8px",
+                            border: "1px solid #d1d5db",
+                            fontSize: "0.92rem",
+                        }}
+                    />
+                    <button
+                        type="button"
+                        onClick={loadHistoryData}
+                        style={{
+                            padding: "8px 16px",
+                            borderRadius: "8px",
+                            border: "1px solid #d1d5db",
+                            backgroundColor: "#f9fafb",
+                            color: "#374151",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                        }}
+                    >
+                        รีเฟรชข้อมูล
+                    </button>
+                </div>
+
+                <div style={{ overflowX: "auto" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.9rem" }}>
+                        <thead>
+                            <tr style={{ backgroundColor: "#f3f4f6", color: "#374151", borderBottom: "2px solid #e5e7eb" }}>
+                                <th style={{ padding: "12px 14px" }}>ชื่ออุปกรณ์</th>
+                                <th style={{ padding: "12px 14px" }}>เลขครุภัณฑ์</th>
+                                <th style={{ padding: "12px 14px" }}>ผู้ยืม / หน่วยงาน</th>
+                                <th style={{ padding: "12px 14px" }}>วันที่ยืม</th>
+                                <th style={{ padding: "12px 14px" }}>วันที่คืน</th>
+                                <th style={{ padding: "12px 14px" }}>ผู้ทำรายการ / ผู้รับคืน</th>
+                                <th style={{ padding: "12px 14px" }}>สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {filteredHistory.map((row, index) => (
+                                <tr key={row.historyId || index} style={{ borderBottom: "1px solid #e5e7eb" }}>
+                                    <td style={{ padding: "12px 14px", fontWeight: 600, color: "#111827" }}>{row.productName}</td>
+                                    <td style={{ padding: "12px 14px", color: "#4b5563" }}>{row.durableId}</td>
+                                    <td style={{ padding: "12px 14px", color: "#374151" }}>{row.borrowerInfo}</td>
+                                    <td style={{ padding: "12px 14px", color: "#4b5563" }}>{row.borrowDate}</td>
+                                    <td style={{ padding: "12px 14px", color: "#4b5563" }}>{row.returnDate}</td>
+                                    <td style={{ padding: "12px 14px", color: "#374151" }}>
+                                        {row.returnStaff && row.returnStaff !== "-"
+                                            ? "รับคืน: " + row.returnStaff
+                                            : "ผู้ให้ยืม: " + (row.borrowStaff || "-")}
+                                    </td>
+                                    <td style={{ padding: "12px 14px" }}>
+                                        <span style={getStatusBadgeStyle(row.status)}>{row.status}</span>
+                                    </td>
+                                </tr>
+                            ))}
+                            {filteredHistory.length === 0 && (
+                                <tr>
+                                    <td colSpan={7} style={{ textAlign: "center", padding: "32px", color: "#9ca3af" }}>
+                                        ไม่พบข้อมูลประวัติการยืม-คืน
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default FrmreturnequipmentITmen;

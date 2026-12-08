@@ -1,5 +1,5 @@
-import React, { FC } from 'react'
-import './stylesidebay.css'
+import * as React from "react";
+import { FC } from "react";
 
 
 const FrmsidebarITmen: FC = () => {
@@ -61,7 +61,7 @@ const FrmsidebarITmen: FC = () => {
                 </li>
                 <li className="sidebar-item">
                   <a href="/ITmen/ReturnequipmentITmen" className="sidebar-link">
-                    <span className="hide-menu"> &nbsp; - คืนครุภัณฑ์คอมพิวเตอร์ </span></a>
+                                      <span className="hide-menu"> &nbsp; - ประวัติการยืม-คืนครุภัณฑ์</span></a>
                 </li>
               </ul>
             </li>
